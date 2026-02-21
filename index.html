@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rap Career Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar glass">
+        <div>
+          <h1>Rap Career Simulator</h1>
+          <p class="subtitle">Построй карьеру: от демо до платиновых релизов.</p>
+        </div>
+        <div class="resources">
+          <div class="resource">
+            <span class="label">Энергия</span>
+            <div class="energy-wrap">
+              <div id="energyBar" class="energy-bar"></div>
+            </div>
+            <span id="energyValue">100 / 100</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs glass">
+        <button class="tab active" data-view="main">Главное</button>
+        <button class="tab" data-view="studio">Студия</button>
+        <button class="tab" data-view="stats">Статистика</button>
+        <button class="tab" data-view="settings">Настройки</button>
+      </nav>
+
+      <main>
+        <section id="main" class="view active glass">
+          <h2>Главное меню</h2>
+          <p>
+            Создавай демки в студии, выпускай их как синглы или объединяй в альбомы и следи за
+            прослушиваниями в статистике.
+          </p>
+          <div class="main-cards">
+            <article class="card metric-card">
+              <h3>Всего демо</h3>
+              <p id="demoCount" class="metric">0</p>
+            </article>
+            <article class="card metric-card">
+              <h3>Всего релизов</h3>
+              <p id="releaseCount" class="metric">0</p>
+            </article>
+            <article class="card metric-card">
+              <h3>Общие прослушивания</h3>
+              <p id="totalStreams" class="metric">0</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="studio" class="view glass">
+          <h2>Студия</h2>
+          <form id="trackForm" class="form-grid">
+            <label>
+              Название трека
+              <input type="text" id="titleInput" required maxlength="40" placeholder="Например: Ночной флоу" />
+            </label>
+            <label>
+              Жанр
+              <select id="genreInput">
+                <option>Trap</option>
+                <option>Drill</option>
+                <option>Boom Bap</option>
+                <option>Cloud Rap</option>
+                <option>Old School</option>
+              </select>
+            </label>
+            <label>
+              Настроение
+              <select id="moodInput">
+                <option>Агрессивное</option>
+                <option>Лиричное</option>
+                <option>Мрачное</option>
+                <option>Мотивационное</option>
+              </select>
+            </label>
+            <label>
+              Длительность (сек)
+              <input type="number" id="durationInput" min="90" max="360" value="180" />
+            </label>
+            <label class="full-row">
+              Комментарий
+              <input type="text" id="noteInput" maxlength="80" placeholder="Идея, фишка, референс..." />
+            </label>
+            <button type="submit" class="primary">Создать демо (-15 энергии)</button>
+          </form>
+
+          <div class="demo-actions">
+            <input type="text" id="albumTitleInput" maxlength="50" placeholder="Название альбома" />
+            <button id="releaseSingleBtn" class="secondary" type="button">Выпустить сингл</button>
+            <button id="releaseAlbumBtn" class="secondary" type="button">Выпустить альбом</button>
+          </div>
+
+          <h3>Демки</h3>
+          <div id="demoList" class="card-list"></div>
+        </section>
+
+        <section id="stats" class="view glass">
+          <h2>Статистика релизов</h2>
+          <div id="releaseList" class="card-list"></div>
+        </section>
+
+        <section id="settings" class="view glass">
+          <h2>Настройки</h2>
+          <div class="settings-block">
+            <button id="recoverEnergyBtn" class="secondary" type="button">Восстановить энергию</button>
+            <button id="resetGameBtn" class="danger" type="button">Сбросить прогресс</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

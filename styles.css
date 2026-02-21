@@ -1,0 +1,263 @@
+:root {
+  --bg: #0b0d13;
+  --panel: #121726;
+  --panel-2: #1a2032;
+  --text: #ebefff;
+  --muted: #9aa3be;
+  --accent: #8b5cf6;
+  --accent-2: #3b82f6;
+  --danger: #ef4444;
+  --ok: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top left, #141b2e 0%, var(--bg) 45%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.glass {
+  background: rgba(18, 23, 38, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  backdrop-filter: blur(5px);
+  border-radius: 18px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+  animation: fade-in 0.5s ease;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.resources {
+  min-width: 220px;
+}
+
+.resource .label,
+.resource span {
+  display: block;
+}
+
+.energy-wrap {
+  background: #0f1320;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.energy-bar {
+  width: 100%;
+  height: 100%;
+  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.tabs {
+  display: flex;
+  padding: 8px;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--text);
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.32), rgba(59, 130, 246, 0.22));
+}
+
+.view {
+  display: none;
+  margin-top: 16px;
+  padding: 18px;
+  animation: fade-in 0.25s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+label {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input,
+select,
+button {
+  border-radius: 10px;
+  border: 1px solid rgba(154, 163, 190, 0.25);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 10px;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: 2px solid rgba(139, 92, 246, 0.45);
+  outline-offset: 1px;
+}
+
+.full-row {
+  grid-column: 1 / -1;
+}
+
+.primary,
+.secondary,
+.danger {
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.primary:hover,
+.secondary:hover,
+.danger:hover {
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  border: none;
+}
+
+.secondary {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.danger {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.demo-actions,
+.settings-block {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.card-list {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  background: #0f1320;
+  border-radius: 14px;
+  border: 1px solid rgba(154, 163, 190, 0.18);
+  padding: 12px;
+}
+
+.track-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.meta-line {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.release-card {
+  cursor: pointer;
+}
+
+.release-tracks {
+  margin-top: 10px;
+  border-top: 1px solid rgba(154, 163, 190, 0.2);
+  padding-top: 8px;
+  display: none;
+}
+
+.release-card.open .release-tracks {
+  display: block;
+}
+
+.metric-card .metric {
+  font-size: 30px;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.main-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--panel);
+  border: 1px solid rgba(154, 163, 190, 0.35);
+  border-left: 4px solid var(--ok);
+  padding: 10px 14px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
